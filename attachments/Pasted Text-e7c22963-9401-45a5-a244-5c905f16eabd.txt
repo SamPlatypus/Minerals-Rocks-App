@@ -1,0 +1,42 @@
+Grok Build Prompt — Pass 4
+Mineral & Rock Field Kit — Camera Capture
+
+You are continuing the offline Android feature module fieldkit (Mineral & Rock Field Kit). Passes 1–3 are complete. The data models, dataset, IdentificationEngine, observation flow, and magnetometer integration already exist and work. Magnetic readings already write into the Observation and correctly affect ranking.
+
+Goal of this pass
+Add the ability to capture reference photos and attach them to the current Observation. No color sampling, no analysis of the photos, no local logging/database, and no changes to scoring. Photos are simply stored with the observation for later use.
+
+Requirements
+
+1. Photo capture
+- Allow the user to take one or more reference photos related to the current observation.
+- Support at least the practical cases: ambient light, shade, and phone flashlight.
+- Photos must be stored locally on-device and associated with the Observation (in memory for this pass is acceptable; persistent storage comes later).
+- Handle the usual cases: camera permission denied, camera unavailable, and user cancellation.
+
+2. Integration
+- Photos attach to the existing Observation model (add a simple list or collection of photo references/URIs if it does not already exist).
+- Do not alter magnetic response, hardness, streak, engine scoring, next-test logic, or any other existing behaviour.
+- The magnetometer path from Pass 3 must continue to work unchanged.
+
+3. Permissions and constraints
+- Request only the camera permission required for capture.
+- No network access.
+- Everything remains inside the fieldkit module and fully offline.
+
+4. Code quality
+- Keep the change set small.
+- Do not add color sampling, image analysis, Room/database persistence, new result-card screens, or Chemistry Bench changes.
+- A minimal trigger (button or existing flow step) to launch capture is acceptable; avoid building a full gallery UI.
+
+Behaviour targets
+- Existing magnetic behaviour remains intact (leap → magnetite first and hematite dropped; no pull + red streak → hematite first).
+- Photos can be captured and associated with the observation without affecting ranking.
+- If camera permission is denied, the rest of the field kit continues to function.
+
+Deliverables
+- Camera capture that attaches photo references to the current Observation
+- Minimal permission and error handling
+- Confirmation that magnetometer behaviour and engine ranking are unchanged
+
+Stop once photos can be taken and attached. No color sampling or logging in this pass.

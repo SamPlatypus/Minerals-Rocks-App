@@ -1,0 +1,42 @@
+Grok Build Prompt — Pass 5
+Mineral & Rock Field Kit — On-Device Color Sampling
+
+You are continuing the offline Android feature module fieldkit (Mineral & Rock Field Kit). Passes 1–4 are complete. The data models, dataset, IdentificationEngine, observation flow, magnetometer integration, and camera capture already exist and work. Reference photos can be taken and attached to the current Observation (in memory) without affecting ranking.
+
+Goal of this pass
+Add simple on-device color sampling from the captured reference photos so sampled colors can be written into the existing color fields of the Observation. No new photo capture logic, no persistent logging, no changes to magnetometer behaviour, and no alterations to hard filters.
+
+Requirements
+
+1. Color sampling
+- Allow the user to sample one or more colors from an already-captured reference photo attached to the observation.
+- Sampling must run entirely on-device (no network, no cloud vision).
+- Write the sampled color(s) into the existing fresh-color and/or weathered-color fields of the Observation (whichever is appropriate or let the user choose).
+- Keep the implementation simple: average color of a tapped region, eyedropper-style sample, or similar lightweight approach. Avoid heavy image-processing pipelines.
+
+2. Integration
+- Sampled colors must land in the color fields the engine already uses for soft scoring.
+- Do not change magnetic response handling, hardness filters, streak logic, next-test selection, or photo-capture flow.
+- Photos remain in-memory references only; do not add persistence.
+
+3. Constraints
+- No network access.
+- Everything stays inside the fieldkit module.
+- If a photo cannot be sampled (missing, corrupt, or permission issue), the rest of the kit continues to function and manual color entry remains available.
+
+4. Code quality
+- Keep the change set small.
+- Do not add Room/database logging, new result screens, crystal viewers, or Chemistry Bench changes.
+- A minimal way to trigger sampling on an existing photo is sufficient.
+
+Behaviour targets
+- Magnetic behaviour remains unchanged (leap → magnetite first and hematite dropped; no pull + red streak → hematite first).
+- Sampled colors appear in the observation and can influence soft color scoring without overriding hard filters.
+- Existing photo capture and magnetometer paths continue to work.
+
+Deliverables
+- On-device color sampling from attached reference photos
+- Writing of sampled colors into the existing Observation color fields
+- Confirmation that magnetometer behaviour, hard filters, and photo capture are unchanged
+
+Stop once colors can be sampled from a photo and written into the observation. No logging or persistence in this pass.

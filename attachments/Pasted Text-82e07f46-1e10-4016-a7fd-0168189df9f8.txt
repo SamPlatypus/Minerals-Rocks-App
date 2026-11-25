@@ -1,0 +1,68 @@
+Grok Build Prompt — Pass 2
+Mineral & Rock Field Kit — Observation Flow & Scoring Engine
+
+You are continuing the offline Android feature module fieldkit (Mineral & Rock Field Kit). Pass 1 is complete: the data models, 80-entry dataset, MineralRepository, basic IdentificationEngine, and ChemistryBridge already exist and work.
+
+Goal of this pass
+Strengthen the observation model and identification engine so the app can walk a user through field tests in a sensible order and return clean, ranked results with explicit remaining ambiguities. Still no camera, magnetometer, or logging UI. Focus only on the observation flow logic and the engine that consumes it.
+
+Requirements
+
+1. Observation model
+Expand or refine the existing Observation so it can hold the classic field tests in a structured way. All fields remain optional. Include at minimum:
+- Color (fresh and weathered)
+- Streak
+- Hardness (as a Mohs range or bracket: fingernail, copper, steel, glass, etc.)
+- Cleavage / fracture
+- Luster
+- Magnetic response (Strongly / Weakly / None)
+- Density / heft class
+- Crystal habit (when noted)
+- Location (Australian state or territory, optional)
+- Mineral vs rock flag
+
+2. Guided observation flow
+Provide a simple, ordered sequence of tests the engine can recommend. The order should follow field practicality:
+1. Magnetic response
+2. Hardness
+3. Streak
+4. Luster
+5. Cleavage / fracture
+6. Density / heft
+7. Color and habit
+8. Location bias (last)
+
+The engine should be able to return the single most useful next test given the current partial Observation.
+
+3. Identification engine refinement
+Update IdentificationEngine so that:
+- Hard filters remain strict for magnetic response, hardness bracket, and mineral vs rock when those values are supplied.
+- Soft scoring is applied to streak, luster, density class, color, and habit.
+- Location continues to give only a small bonus and never eliminates a candidate.
+- Every MatchResult includes:
+  - The properties that agreed
+  - Lookalikes that have already been ruled out
+  - An explicit list of remaining ambiguities
+  - The single best next test that would split the remaining candidates
+- Results stay ranked and limited to a sensible top set (e.g. top 5–8).
+
+4. Behaviour targets
+These cases must work cleanly:
+- Strongly magnetic → magnetite leads; hematite is dropped or heavily penalised.
+- Red streak + non-magnetic → hematite leads.
+- Soft (fingernail) + light → gypsum and similar soft light minerals rise.
+- Adding an Australian state only reorders slightly; it never removes a mineral.
+
+5. Code quality
+- Keep everything inside the existing fieldkit module.
+- Preserve the ability to run fully offline and standalone.
+- Add a short comment at the top of the engine describing the updated scoring and next-test rules.
+- Do not add UI, ViewModels, Compose screens, camera, or magnetometer code in this pass.
+
+Deliverables
+- Updated Observation model
+- Refined IdentificationEngine with next-test recommendation and explicit remaining ambiguities
+- Any small supporting types needed for the flow
+- Confirmation that the three behaviour targets above still hold
+
+Stop once the engine can accept a partial observation, return ranked matches with ambiguities, and suggest the single best next test.

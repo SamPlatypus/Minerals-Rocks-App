@@ -1,0 +1,46 @@
+Grok Build Prompt — Pass 9
+Mineral & Rock Field Kit — Chemistry Bridge Polish
+
+You are continuing the offline Android feature module fieldkit (Mineral & Rock Field Kit). Passes 1–8 are complete. The data models, dataset, IdentificationEngine, observation flow, magnetometer, camera, color sampling, field log, result presentation, and crystal-form diagrams already exist and work. A ChemistryBridge interface with a local fallback was defined in Pass 1.
+
+Goal of this pass
+Polish the optional Chemistry Bridge so that, when a Chemistry Bench module is present, the Field Kit can cleanly request formula, crystal system, or a structure view for a matched mineral. When the Chemistry module is absent, behaviour must remain exactly as it is now (embedded data + local crystal-form drawings). No changes to scoring, sensors, or logging.
+
+Requirements
+
+1. Chemistry Bridge
+- Refine the existing ChemistryBridge interface if needed. It should support at least:
+  - getFormula(mineralId)
+  - getCrystalSystem(mineralId)
+  - openStructureViewer(mineralId) (or equivalent hook)
+- Provide a default/local implementation that returns the values already stored in the Field Kit dataset and uses the existing crystal-form drawings.
+- When an external Chemistry Bench implementation is supplied, prefer its data and viewer.
+- The bridge must be optional. The Field Kit must compile, run, and identify minerals with zero dependency on any other module.
+
+2. Integration
+- From a match result (details area or equivalent), allow the user to request the formula, crystal system, or structure view via the bridge.
+- Do not alter IdentificationEngine scoring, hard filters, next-test logic, magnetometer, camera, color sampling, field log, or the existing crystal-form fallback drawings.
+- Saved observations must still open and rank exactly as before.
+
+3. Constraints
+- Fully offline.
+- No network access.
+- No hard dependency on the Chemistry module. Use an interface or optional injection so the Field Kit remains standalone.
+- If the bridge call fails or returns null, fall back silently to the embedded values and local diagrams.
+
+4. Code quality
+- Keep the bridge thin.
+- Preserve all existing fallbacks.
+- Do not rewrite result presentation or diagram code beyond the minimum needed to call the bridge.
+
+Behaviour targets
+- With no Chemistry module present, results look and rank exactly as they did after Pass 8 (including local crystal-form drawings and “No crystal form” for rocks).
+- Magnetic behaviour remains unchanged (leap → magnetite first and hematite dropped; no pull + red streak → hematite first).
+- When a Chemistry Bridge implementation is provided, formula / crystal system / structure requests are delegated to it; otherwise local data is used.
+
+Deliverables
+- Polished optional ChemistryBridge with solid local fallback
+- Ability to request formula, crystal system, or structure view from a match
+- Confirmation that the module still runs fully standalone and that ranking, sensors, and field log are unchanged
+
+Stop once the optional bridge is clean and the standalone fallbacks still work. No further regional tuning in this pass.

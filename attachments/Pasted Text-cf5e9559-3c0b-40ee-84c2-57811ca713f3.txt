@@ -1,0 +1,46 @@
+Grok Build Prompt — Pass 6
+Mineral & Rock Field Kit — Local Field Log
+
+You are continuing the offline Android feature module fieldkit (Mineral & Rock Field Kit). Passes 1–5 are complete. The data models, dataset, IdentificationEngine, observation flow, magnetometer integration, camera capture, and on-device color sampling already exist and work. Photos and sampled colors are currently held in memory for the session only.
+
+Goal of this pass
+Add a local field log that persists the full Observation on-device. Saved entries must include the recorded tests, any attached reference photos, location (if present), date/time, and optional notes. No changes to scoring, hard filters, magnetometer mapping, color sampling logic, or camera capture.
+
+Requirements
+
+1. Persistence
+- Store Observations locally on-device (Room, DataStore, or simple file storage — whichever is cleanest and fully offline).
+- Persist:
+  - All observation fields (magnetic response, hardness, streak, colors, luster, cleavage/fracture, habit, heft, mineral vs rock, location)
+  - Reference photos (move or copy them from temporary/in-memory storage into durable local storage)
+  - Timestamp
+  - Optional user notes
+- Provide basic save and load (list + open a saved observation). Delete is optional but useful.
+
+2. Integration
+- Saving must capture the current Observation exactly as the engine already sees it.
+- Loading a saved observation must restore it so the engine can rank it again without changes to scoring logic.
+- Do not alter magnetic hard-filter behaviour, next-test selection, color sampling, or photo-capture flow.
+
+3. Constraints
+- Fully offline. No network access or cloud sync.
+- Everything remains inside the fieldkit module.
+- Photos must survive app restarts once saved.
+- If storage fails or permission is denied, the rest of the kit (live identification) continues to function.
+
+4. Code quality
+- Keep the change set focused on persistence.
+- Do not add crystal viewers, Chemistry Bench linking, new analysis features, or changes to the identification engine.
+- Minimal UI to save the current observation and to list/open previous ones is acceptable.
+
+Behaviour targets
+- Magnetic behaviour remains unchanged after save/load (leap → magnetite first and hematite dropped; no pull + red streak → hematite first).
+- A saved observation with photos and sampled colors reloads with those values intact.
+- Live identification continues to work even if the log cannot be written.
+
+Deliverables
+- Local persistence for the full Observation including photos
+- Save current observation and list/open saved ones
+- Confirmation that engine ranking, magnetometer path, and color sampling are unchanged
+
+Stop once observations can be saved and reloaded with their photos and test results. No further analysis or Chemistry Bench work in this pass.

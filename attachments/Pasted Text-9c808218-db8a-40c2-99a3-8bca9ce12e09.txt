@@ -1,0 +1,46 @@
+Grok Build Prompt — Pass 11
+Mineral & Rock Field Kit — Edge-Case Hardening
+
+You are continuing the offline Android feature module fieldkit (Mineral & Rock Field Kit). Passes 1–10 are complete. The data models, dataset, IdentificationEngine, observation flow, magnetometer, camera, color sampling, field log, result presentation, crystal-form diagrams, optional Chemistry Bridge, and tuned regional bonus already exist and work. Location remains a small non-eliminating bonus.
+
+Goal of this pass
+Harden common edge cases so the kit fails calmly and remains usable. No changes to scoring rules, hard filters, regional bonus size, sensor mapping, or persistence format.
+
+Requirements
+
+1. Edge cases to handle cleanly
+- Empty or nearly empty observation: return a short useful set or a clear prompt for the first recommended test (magnet or hardness). Do not crash or show a blank screen.
+- Magnetometer unavailable or permission denied: fall back silently to manual Strongly / Weakly / None entry. Identification continues.
+- Camera unavailable, permission denied, or photo capture cancelled: rest of the kit continues; existing photos stay attached.
+- Photo or log storage failure: identification and in-memory observation continue to work; show a calm message if a save fails.
+- Minerals or rocks with missing optional fields: render without error (existing “No crystal form” style fallbacks are fine).
+- Classic remaining ambiguities (e.g. quartz vs feldspar on hardness + color only): keep them visible in the “Still open” list rather than hiding or over-ranking.
+- Invalid or out-of-range hardness / streak values: ignore the bad value or treat it as unset; do not throw.
+
+2. Integration
+- Do not modify hard-filter logic (magnet, hardness bracket, mineral vs rock).
+- Do not change soft-scoring weights, the 8-point location bonus, or regional tags.
+- Do not alter magnetometer thresholds, camera flow, color sampling, field-log schema, result layout, crystal-form drawings, or Chemistry Bridge contract.
+- Saved observations must still open and rank exactly as before.
+
+3. Constraints
+- Fully offline, inside the fieldkit module.
+- No network access.
+- Prefer explicit, calm messages or silent fallbacks over crashes or blank states.
+- No dataset expansion.
+
+Behaviour targets (must still pass)
+- Strong magnet / leap → magnetite first, hematite dropped or heavily penalised.
+- Red streak + no pull → hematite first.
+- Soft (fingernail) + light → gypsum and similar rise; calcite out.
+- Adding a matching Australian state/territory only reorders slightly; nothing is removed.
+- With no location, ranking matches prior behaviour.
+- With no Chemistry module, local data and crystal-form drawings are used.
+- Empty observation does not crash and offers a sensible next step.
+
+Deliverables
+- Robust handling of the edge cases listed above
+- Calm fallbacks for missing sensors or storage
+- Confirmation that all prior behaviour targets, regional bonus, and standalone operation still hold
+
+Stop once edge cases are hardened and existing identification behaviour is unchanged. No polish or comment cleanup in this pass.

@@ -1,0 +1,46 @@
+Grok Build Prompt — Pass 12
+Mineral & Rock Field Kit — Light Final Polish
+
+You are continuing the offline Android feature module fieldkit (Mineral & Rock Field Kit). Passes 1–11 are complete. The data models, dataset, IdentificationEngine, observation flow, magnetometer, camera, color sampling, field log, result presentation, crystal-form diagrams, optional Chemistry Bridge, regional tuning, and edge-case hardening already exist and work. The module is fully standalone and offline.
+
+Goal of this pass
+Perform light final polish only: naming consistency, comment clarity, and obvious rough edges in the result and observation flow. Do not change any behaviour, scoring, data, or contracts.
+
+Requirements
+
+1. Polish scope
+- Align naming and wording for consistency (e.g. “leaps / tug / no pull”, “Fresh face / Weathered face”, “Still open”, “No crystal form”).
+- Improve or add short comments where the magnetometer mapping, next-test order, location bonus, or edge-case fallbacks are non-obvious.
+- Remove any dead code, unused imports, or clearly temporary debug text.
+- Smooth any obvious rough edges in labels or empty-state messages that were left from earlier passes.
+- Do not redesign screens or alter layout structure.
+
+2. Strict non-changes
+- Do not modify hard filters, soft-scoring weights, the 8-point location bonus, or regional tags.
+- Do not change magnetometer thresholds or mapping.
+- Do not alter camera capture, color sampling, field-log schema, or photo handling.
+- Do not change result data content, crystal-form drawings, or the Chemistry Bridge interface/fallback contract.
+- Do not relax or remove any edge-case handling added in Pass 11.
+- Saved observations must still open and rank exactly as before.
+
+3. Constraints
+- Fully offline, inside the fieldkit module.
+- No network access.
+- No dataset changes.
+- No new features.
+
+Behaviour targets (must still pass exactly)
+- Strong magnet / leap → magnetite first, hematite dropped or heavily penalised.
+- Red streak + no pull → hematite first.
+- Soft (fingernail) + light → gypsum and similar rise; calcite out.
+- Adding a matching Australian state/territory only reorders slightly; nothing is removed.
+- Empty observation prompts for magnet (hardness as alternative) and does not crash.
+- Bad hardness/streak values are treated as unset.
+- With no Chemistry module, local data and crystal-form drawings are used.
+- Missing sensors or storage failures fail calmly; identification continues.
+
+Deliverables
+- Light naming, comment, and rough-edge polish
+- Confirmation that every behaviour target and all prior contracts still hold exactly
+
+Stop once the light polish is done and all existing behaviour is unchanged. This completes the planned passes.

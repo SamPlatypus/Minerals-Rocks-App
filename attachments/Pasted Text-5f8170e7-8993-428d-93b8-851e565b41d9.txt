@@ -1,0 +1,69 @@
+**Grok Build Prompt — Pass 1**  
+**Mineral & Rock Field Kit — Data Foundation & Core Models**
+
+You are building the first pass of a fully offline Android feature module called `fieldkit` (Mineral & Rock Field Kit). This module will later sit beside an existing Chemistry Bench module. It must be completely self-contained and runnable without any other module or network access.
+
+**Goal of this pass**  
+Create the data layer and identification engine skeleton only. No UI, no camera, no magnetometer, no logging screens. Just clean models, a curated dataset, and a repository + engine that can already answer “given these observations, what are the best matches?”
+
+**Requirements**
+
+1. **Module structure**  
+   - Feature module name: `fieldkit`  
+   - Package: `com.example.fieldkit` (or whatever package convention the rest of the app uses)  
+   - Keep everything inside this module. No hard dependency on any other feature module.
+
+2. **Core data models** (Kotlin, immutable where possible)  
+   Define at minimum:
+   - `Mineral` (id, name, formula, crystalSystem, hardnessMin, hardnessMax, streak, cleavage, fracture, luster, magnetic: Strongly / Weakly / None, densityClass, colorFresh, colorWeathered, associations, australianRegions, confirmNote, isRock: Boolean)
+   - `Observation` (the properties the user has recorded so far — all optional)
+   - `MatchResult` (mineral, score, matchedProperties, remainingAmbiguities)
+
+3. **v1 dataset**  
+   Embed a curated list of 60–80 high-quality minerals and common rocks. Prioritize:
+   - Major rock-forming minerals
+   - Minerals a person is likely to actually pick up in Australia
+   - Important economic and indicator minerals
+   - Common rocks with their diagnostic assemblages
+   - Explicit handling of classic confusion pairs (magnetite/hematite, calcite/dolomite, quartz/feldspar, etc.)
+
+   Prefer leaving a field empty or using a conservative range rather than inventing a value. Accuracy is more important than completeness.
+
+   Use accurate, standard mineralogical values. Australian regional tags should be realistic (e.g. WA, SA, QLD, NT, VIC, TAS, NSW).
+
+4. **Repository & engine**  
+   - `MineralRepository` that loads the embedded dataset (JSON in assets or hardcoded for this pass — whichever is cleaner).
+   - `IdentificationEngine` that accepts a partial `Observation` and returns a ranked list of `MatchResult`s.
+   - For this pass the engine can be simple but correct:
+     - Hard filters on magnetic response and hardness range when those values are provided
+     - Soft scoring on streak, luster, density class, and color
+     - Location bias bonus when the user’s Australian state/territory matches the mineral’s tags
+   - Always return the top matches plus an explicit list of remaining ambiguities.
+
+5. **Chemistry Bridge (optional interface only)**  
+   Define a simple interface:
+   ```kotlin
+   interface ChemistryBridge {
+       fun getFormula(mineralId: String): String?
+       fun getCrystalSystem(mineralId: String): String?
+   }
+   ```
+   Provide a default implementation inside the module that just returns the embedded values. This lets the module run fully standalone while remaining ready for later linking.
+
+6. **Quality bar**  
+   - Fully offline  
+   - No network permissions or calls  
+   - Clear, readable code with good naming  
+   - Dataset must be accurate enough that a geologist would not immediately reject it  
+   - Include at least the following minerals/rocks in the dataset (you may add more):  
+     quartz, orthoclase, plagioclase, muscovite, biotite, calcite, dolomite, gypsum, hematite, magnetite, goethite, pyrite, chalcopyrite, galena, sphalerite, cassiterite, tourmaline, garnet, olivine, pyroxene, amphibole, granite, basalt, sandstone, limestone, shale, schist, gneiss
+
+**Deliverables for this pass**
+- Complete Kotlin data classes
+- The embedded dataset (as a JSON asset or as a Kotlin list — your choice, but make it maintainable)
+- `MineralRepository`
+- `IdentificationEngine` with basic scoring
+- The `ChemistryBridge` interface + default implementation
+- A short comment at the top of the engine explaining the current scoring rules so they can be refined in Pass 2
+
+Do not build any UI, ViewModels, or Compose screens in this pass. Stop once the data layer and engine can accept an `Observation` and return ranked matches.

@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Field Kit",
+      "hasCanvas": false,
+      "bodyTextLen": 1746,
+      "bodyTextHash": "7d27f83f9e7feffe7355271a117e142eb02b7c344979ce6f2da59c60ff049322",
+      "bodyTextPrefix": "OFFLINE Field Kit Identify Catalog Tests Reset Enter what you ca",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Field Kit",
+      "hasCanvas": false,
+      "bodyTextLen": 1746,
+      "bodyTextHash": "7d27f83f9e7feffe7355271a117e142eb02b7c344979ce6f2da59c60ff049322",
+      "bodyTextPrefix": "OFFLINE Field Kit Identify Catalog Tests Reset Enter what you ca",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

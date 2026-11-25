@@ -1,0 +1,46 @@
+Grok Build Prompt — Pass 7
+Mineral & Rock Field Kit — Result Presentation Polish
+
+You are continuing the offline Android feature module fieldkit (Mineral & Rock Field Kit). Passes 1–6 are complete. The data models, dataset, IdentificationEngine, observation flow, magnetometer, camera capture, color sampling, and local field log already exist and work. Match results already contain agreements, ruled-out lookalikes, remaining ambiguities, next test, formula, crystal system, and confirm note.
+
+Goal of this pass
+Polish the presentation of match results so the information the engine already returns is clearer and easier to read in the field. No crystal diagrams, no new viewer, no Chemistry Bridge changes, and no alterations to scoring or data collection.
+
+Requirements
+
+1. Result presentation
+- Improve how each MatchResult is shown.
+- Clearly surface:
+  - The properties that agreed
+  - Lookalikes already ruled out (and why, if available)
+  - Remaining ambiguities
+  - The single next test
+  - Formula, crystal system, and confirm note (on expand or equivalent)
+- Keep the display compact and readable on a phone in outdoor light.
+- Do not change the ranking order or the data the engine produces.
+
+2. Integration
+- Read only from the existing MatchResult and Observation structures.
+- Do not modify IdentificationEngine scoring, hard filters, next-test logic, magnetometer mapping, color sampling, photo capture, or field-log persistence.
+- Saved observations must still open and rank exactly as before.
+
+3. Constraints
+- Fully offline, inside the fieldkit module.
+- No network access.
+- No crystal form diagrams, 3D viewers, or Chemistry Bench linking in this pass.
+
+4. Code quality
+- Prefer small, focused changes to the existing result UI.
+- Avoid large visual redesigns or new navigation flows.
+- Manual entry, live magnetometer, photo sampling, and log save/load must continue to work.
+
+Behaviour targets
+- Magnetic results remain unchanged (leap → magnetite first and hematite dropped; no pull + red streak → hematite first).
+- All previously available match information is still present and easier to scan.
+- Opening a saved log entry still produces the same ranking.
+
+Deliverables
+- Clearer on-screen presentation of agreements, ruled-out lookalikes, remaining ambiguities, next test, formula, and confirm note
+- Confirmation that engine behaviour, sensors, and field log are unchanged
+
+Stop once the existing match data is presented more clearly. No diagrams or Chemistry Bridge work in this pass.

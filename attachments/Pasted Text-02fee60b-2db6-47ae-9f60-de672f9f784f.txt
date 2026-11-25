@@ -1,0 +1,46 @@
+Grok Build Prompt — Pass 3
+Mineral & Rock Field Kit — Magnetometer Integration
+
+You are continuing the offline Android feature module fieldkit (Mineral & Rock Field Kit). Passes 1 and 2 are complete. The data models, 80-entry dataset, MineralRepository, refined IdentificationEngine, and observation flow already exist and work. The engine already accepts a magnetic response of Strongly / Weakly / None and uses it as a hard filter.
+
+Goal of this pass
+Wire the device magnetometer into the existing observation model so a live magnetic reading can be recorded and fed to the engine. No camera, no photo storage, no local logging, no new result screens. Only the magnetometer path.
+
+Requirements
+
+1. Magnetometer reading
+- Use the Android magnetometer (TYPE_MAGNETIC_FIELD) to obtain a live reading.
+- Map the reading into the three existing categories already understood by the engine:
+  - Strongly (clearly jumps or “leaps”)
+  - Weakly (noticeable tug)
+  - None
+- Provide a simple, reliable way to capture the current reading into an Observation.
+- Handle the common cases: sensor unavailable, and noisy readings. Prefer a short averaging window or clear user-triggered sample over continuous noisy updates.
+
+2. Integration with existing models
+- The magnetic value must land in the existing Observation field that the engine already consumes.
+- Do not change the hard-filter behaviour: a Strongly reading must still drop hematite when magnetite is present, and a None reading must still allow hematite to lead on a red streak.
+- Location, hardness, streak, and all other fields remain untouched.
+
+3. Permissions and offline constraint
+- Request only the permissions required for the magnetometer (typically none).
+- No network access.
+- The feature must continue to function fully offline and inside the existing fieldkit module.
+
+4. Code quality
+- Keep changes inside the fieldkit module.
+- Add a short comment explaining how the raw sensor values are mapped to Strongly / Weakly / None.
+- Do not add camera code, photo storage, Room/database logging, new Compose screens beyond the minimum needed to trigger a reading, or any Chemistry Bench changes.
+
+Behaviour targets
+- A strong magnet still places magnetite first and drops or heavily penalises hematite.
+- A non-magnetic reading plus red streak still places hematite first.
+- The rest of the engine (next-test suggestion, lookalikes, location bonus) continues to work exactly as it did at the end of Pass 2.
+
+Deliverables
+- Magnetometer sampling that writes into the existing Observation
+- Clear mapping from sensor values to Strongly / Weakly / None
+- Minimal glue so the engine receives the live value
+- Confirmation that the two magnetic behaviour targets still hold
+
+Stop once a magnetic reading can be captured and correctly influences the ranked results. No camera or logging work in this pass.

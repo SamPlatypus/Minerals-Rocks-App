@@ -1,0 +1,40 @@
+Grok Build Prompt — Pass 10
+Mineral & Rock Field Kit — Regional Tuning
+
+You are continuing the offline Android feature module fieldkit (Mineral & Rock Field Kit). Passes 1–9 are complete. The data models, dataset, IdentificationEngine, observation flow, magnetometer, camera, color sampling, field log, result presentation, crystal-form diagrams, and optional Chemistry Bridge already exist and work. Location currently supplies only a small bonus and never eliminates a candidate.
+
+Goal of this pass
+Tune the Australian regional tags and the location bonus so minerals known from a given state or territory surface a little more readily when that region is supplied. No other behaviour changes.
+
+Requirements
+
+1. Regional tuning
+- Review the australianRegions tags on the existing minerals and rocks. Adjust them where the current tags are missing, overly broad, or inaccurate for common field occurrences.
+- Keep the location bonus small (existing cap or lower). It must never become a hard filter and must never remove a candidate.
+- When no location is given, or the location is outside Australia, ranking must be unchanged from the global/default behaviour.
+- Prefer realistic, conservative tags over exhaustive ones.
+
+2. Integration
+- Do not modify hard filters (magnet, hardness bracket, mineral vs rock).
+- Do not change soft-scoring weights for streak, luster, color, habit, or heft.
+- Do not alter magnetometer mapping, camera capture, color sampling, field-log persistence, result presentation, crystal-form drawings, or the Chemistry Bridge.
+- Saved observations must still open and rank exactly as before when location is absent.
+
+3. Constraints
+- Fully offline, inside the fieldkit module.
+- No network access.
+- No dataset expansion unless a single high-value Australian mineral is clearly missing and can be added accurately; accuracy over completeness.
+
+Behaviour targets (must still pass)
+- Strong magnet / leap → magnetite first, hematite dropped or heavily penalised.
+- Red streak + no pull → hematite first.
+- Soft (fingernail) + light → gypsum and similar rise; calcite out.
+- Adding a matching Australian state/territory only reorders slightly; the same minerals remain.
+- With no location, results match pre-pass behaviour.
+- With no Chemistry module, local data and crystal-form drawings are used.
+
+Deliverables
+- Updated regional tags and confirmed small location bonus
+- Confirmation that hard filters, soft scoring, sensors, field log, and standalone operation are unchanged
+
+Stop once regional bias is refined and all prior behaviour targets still hold. No edge-case or polish work in this pass.

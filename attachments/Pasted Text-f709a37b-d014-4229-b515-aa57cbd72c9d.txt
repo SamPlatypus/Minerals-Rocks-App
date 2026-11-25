@@ -1,0 +1,46 @@
+Grok Build Prompt — Pass 8
+Mineral & Rock Field Kit — Crystal Diagrams / Structure Viewer Hooks
+
+You are continuing the offline Android feature module fieldkit (Mineral & Rock Field Kit). Passes 1–7 are complete. The data models, dataset, IdentificationEngine, observation flow, magnetometer, camera, color sampling, field log, and polished result presentation already exist and work. Match results already show formula, crystal system, confirm note, agreements, ruled-out lookalikes, and remaining ambiguities.
+
+Goal of this pass
+Add simple crystal-form or cleavage diagrams (or lightweight viewer hooks) for matched minerals so the user can see basic structural information alongside the existing result data. No changes to scoring, ranking, sensors, or persistence. No full Chemistry Bench integration yet.
+
+Requirements
+
+1. Diagrams / hooks
+- Provide a simple visual for crystal form and/or cleavage directions for minerals that have them.
+- Acceptable approaches (choose the lightest that works well):
+  - Static vector or drawable assets for the common crystal systems
+  - A minimal custom diagram
+  - A lightweight hook that can later call a shared viewer
+- Show the diagram from the existing result row or details area.
+- If no diagram exists for a mineral, fail silently or show a short fallback note. Never block the result.
+
+2. Integration
+- Read crystal system (and any existing structural hints) from the current Mineral / MatchResult.
+- Do not modify IdentificationEngine scoring, hard filters, next-test logic, magnetometer, camera, color sampling, or field-log behaviour.
+- Saved observations must still open and rank exactly as before.
+
+3. Constraints
+- Fully offline, inside the fieldkit module.
+- No network access.
+- Do not pull in a heavy 3D engine unless it is already available and trivial to reuse.
+- Chemistry Bridge remains untouched in this pass.
+
+4. Code quality
+- Keep assets and code small.
+- Prefer reuse of any existing simple drawing utilities over new complex viewers.
+- All previous paths (live ID, sensors, log) must continue to work.
+
+Behaviour targets
+- Magnetic results remain unchanged (leap → magnetite first and hematite dropped; no pull + red streak → hematite first).
+- Opening a result still shows formula, confirm note, agreements, and ambiguities exactly as after Pass 7.
+- A mineral with a diagram shows it; a mineral without one does not break the UI.
+
+Deliverables
+- Simple crystal-form or cleavage diagrams (or hooks) accessible from match results
+- Graceful fallback when no diagram is available
+- Confirmation that engine ranking, sensors, and field log are unchanged
+
+Stop once basic structural diagrams or hooks are visible on results. No Chemistry Bridge linking in this pass.
